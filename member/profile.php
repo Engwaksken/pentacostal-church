@@ -89,7 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'update_profile') {
         $email  = strtolower(profilePostValue('email'));
         $phone  = profilePostValue('phone');
-        $serviceAttended = mb_substr(profilePostValue('service_attended'), 0, 120, 'UTF-8');
+        $serviceAttended = mb_substr(member_service_name(profilePostValue('service_attended')), 0, 120, 'UTF-8');
         $errors = [];
 
         if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {

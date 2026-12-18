@@ -42,6 +42,7 @@ if (PHP_SAPI !== 'cli') {
 }
 require_once __DIR__ . '/../includes/pledge-types.php';
 require_once __DIR__ . '/../includes/user-names.php';
+require_once __DIR__ . '/../includes/member-fields.php';
 function clean($v): string { return trim((string)($v ?? '')); }
 function hsql(string $v): string { global $conn; return $conn->real_escape_string($v); }
 function table_exists(string $table): bool {
