@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Member mobile app API. Call as api/member/?action=<name>.
- * Sign in with a membership number or pledge number and the member's portal password,
+ * Sign in with a membership number (pledge numbers do not sign in) and the member's portal password,
  * then send "Authorization: Bearer <token>" on every other request.
  * Members can only read their own records and published church content.
  */
@@ -89,7 +89,7 @@ function mapi_action_login(mysqli $conn): never
     $identifier = mapi_str($input, 'identifier', 80);
     $password = (string)($input['password'] ?? '');
     $device = mapi_str($input, 'device_name', 120);
-    if ($identifier === '' || $password === '') mapi_fail(422, 'Enter your membership or pledge number and your password.');
+    if ($identifier === '' || $password === '') mapi_fail(422, 'Enter your membership number and your password.');
 
     $key = mb_strtolower($identifier);
     if (mapi_is_locked($conn, $key)) mapi_fail(429, 'Too many failed attempts. Please wait ' . MAPI_LOCK_MINUTES . ' minutes and try again.');
@@ -99,7 +99,7 @@ function mapi_action_login(mysqli $conn): never
     $hash = $account ? (string)$account['password'] : password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT);
     if (!password_verify($password, $hash) || !$account) {
         mapi_record_failure($conn, $key);
-        mapi_fail(401, 'The membership/pledge number or password is incorrect.');
+        mapi_fail(401, 'The membership number or password is incorrect.');
     }
     mapi_clear_failures($conn, $key);
 
@@ -190,7 +190,7 @@ function mapi_action_change_password(mysqli $conn): never
 }
 
 /**
- * Sends a 6-digit reset code to the phone and email on file for a membership or pledge number.
+ * Sends a 6-digit reset code to the phone and email on file for a membership number.
  * The reply is the same whether or not the number matched, so it cannot be used to find valid numbers.
  */
 function mapi_action_forgot_password(mysqli $conn): never
@@ -198,7 +198,7 @@ function mapi_action_forgot_password(mysqli $conn): never
     mapi_require_method('POST');
     if (!mapi_table($conn, 'member_api_password_resets')) mapi_fail(503, 'Password reset is not set up yet. Please contact the church office.');
     $identifier = mapi_str(mapi_input(), 'identifier', 80);
-    if ($identifier === '') mapi_fail(422, 'Enter your membership or pledge number.');
+    if ($identifier === '') mapi_fail(422, 'Enter your membership number.');
 
     $key = mb_strtolower($identifier);
     $ip = mapi_client_ip();
@@ -252,7 +252,7 @@ function mapi_action_reset_password(mysqli $conn): never
     $code = mapi_str($input, 'code', 10);
     $new = (string)($input['new_password'] ?? '');
     $confirm = (string)($input['confirm_password'] ?? '');
-    if ($identifier === '' || $code === '') mapi_fail(422, 'Enter your membership or pledge number and the code you received.');
+    if ($identifier === '' || $code === '') mapi_fail(422, 'Enter your membership number and the code you received.');
 
     $key = mb_strtolower($identifier);
     if (mapi_is_locked($conn, $key)) mapi_fail(429, 'Too many failed attempts. Please wait ' . MAPI_LOCK_MINUTES . ' minutes and try again.');
