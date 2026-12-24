@@ -314,10 +314,8 @@ $exportQuery = http_build_query(array_filter(['search'=>$search,'status'=>$statu
                         <th>Member No</th>
                         <th>Pledge No</th>
                         <th>Gender</th>
-                        <th>Department</th>
                         <th>Service</th>
                         <th>Phone</th>
-                        <th>Occupation</th>
                         <th>Status</th>
                         <th>Joined</th>
                         <th class="text-right">Actions</th>
@@ -343,10 +341,8 @@ $exportQuery = http_build_query(array_filter(['search'=>$search,'status'=>$statu
                         <td><span class="badge badge-primary"><i class="fas fa-id-card"></i> <?= h($m['member_no']??'-') ?></span></td>
                         <td><?= h(($m['pledge_no']??'')?:'-') ?></td>
                         <td><?= h($m['gender']??'-') ?></td>
-                        <td><?= h($m['dept_name']??'-') ?></td>
                         <td><?= h(($m['service_attended']??'')?:'-') ?></td>
                         <td><?= h($m['phone']??'-') ?></td>
-                        <td><?= h($m['occupation']??'-') ?></td>
                         <td>
                             <span class="badge <?= ($m['status']??'')==='Active'?'badge-success':'badge-secondary' ?>">
                                 <?= h($m['status']??'-') ?>
@@ -373,7 +369,7 @@ $exportQuery = http_build_query(array_filter(['search'=>$search,'status'=>$statu
                     </tr>
                 <?php endwhile; else: ?>
                     <tr>
-                        <td colspan="13">
+                        <td colspan="11">
                             <div class="empty-state">
                                 <div class="icon"><i class="fas fa-users"></i></div>
                                 <p>No members found.</p>
