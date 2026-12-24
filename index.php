@@ -58,7 +58,7 @@ $pwaBrand = pwa_branding();
 <link rel="shortcut icon" href="<?= h($site['favicon_url']) ?>">
 <?php endif; ?>
 
-<link rel="stylesheet" href="<?= h(BASE_URL . 'assets/css/style.css') ?>">
+<link rel="stylesheet" href="<?= h(BASE_URL . 'assets/css/style.css?v=' . (int) @filemtime(__DIR__ . '/assets/css/style.css')) ?>">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
@@ -94,8 +94,8 @@ $pwaBrand = pwa_branding();
 .login-install { margin-top: 18px; }
 .login-install-button {
   width: 100%;
-  min-height: 44px;
-  padding: 10px 16px;
+  min-height: 38px;
+  padding: 8px 16px;
   border: 1px solid var(--primary);
   border-radius: 8px;
   background: transparent;
