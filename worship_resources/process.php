@@ -2,15 +2,15 @@
 declare(strict_types=1);
 require_once '../config/config.php';
 require_once '../church_admin/common.php';
-require_once '../includes/member-content-functions.php';
+require_once '../includes/fellowship-functions.php';
 requireLogin();
 enforce_member_read_only();
 
-const WR_TABLES = ['verses' => 'bible_verses', 'order_of_service' => 'service_orders', 'hymns' => 'church_hymns'];
+const WR_TABLES = ['faith' => 'faith_content', 'verses' => 'bible_verses', 'prayers' => 'church_prayers', 'order_of_service' => 'service_orders', 'hymns' => 'church_hymns'];
 
 $resource = (string)($_POST['resource'] ?? '');
 $pages = mc_worship_pages();
-if (!isset($pages[$resource])) {
+if (!isset($pages[$resource], WR_TABLES[$resource])) {
     ce_flash('danger', 'Invalid request.');
     ce_redirect('verses.php');
 }
@@ -30,6 +30,36 @@ function wr_load(mysqli $conn, string $table, int $id): array
     return $row;
 }
 
+function wr_save_faith(mysqli $conn, ?array $existing, string $status, ?string $publishedAt, int $uid): void
+{
+    $type = (string)($_POST['content_type'] ?? '');
+    if (!isset(FAITH_TYPES[$type])) throw new RuntimeException('Choose what kind of lesson this is.');
+    $dated = FAITH_TYPES[$type]['dated'];
+    $lesson = (int)($_POST['lesson_no'] ?? 0);
+    $values = [
+        $type, mc_post_text('title', 'Title', 200, true),
+        $dated ? null : mc_post_text('series', 'Study or programme', 180, true),
+        !$dated && $lesson > 0 && $lesson < 1000 ? $lesson : null,
+        $dated ? mc_post_date('content_date', $type === 'reading' ? 'First day of the week' : 'Day', true) : null,
+        mc_post_text('scripture_reference', 'Scripture', 255) ?: null,
+        mc_post_text('body', 'Message', 60000, true),
+        mc_post_text('questions', 'Reflection questions', 5000) ?: null,
+        mc_post_text('prayer_point', 'Prayer', 5000) ?: null,
+        $status, $publishedAt, $uid,
+    ];
+    $columns = 'content_type,title,series,lesson_no,content_date,scripture_reference,body,questions,prayer_point,status,published_at,updated_by';
+    if ($existing) {
+        $stmt = $conn->prepare('UPDATE faith_content SET ' . str_replace(',', '=?,', $columns) . '=? WHERE id=?');
+        $values[] = (int)$existing['id'];
+    } else {
+        $stmt = $conn->prepare("INSERT INTO faith_content($columns,created_by) VALUES(" . implode(',', array_fill(0, 13, '?')) . ')');
+        $values[] = $uid;
+    }
+    $stmt->bind_param('sssisssssssii', ...$values);
+    if (!$stmt->execute()) throw new RuntimeException($stmt->error);
+    $stmt->close();
+}
+
 function wr_save_verse(mysqli $conn, ?array $existing, string $status, ?string $publishedAt, int $uid): void
 {
     $reference = mc_post_text('reference', 'Reference', 120, true);
@@ -43,6 +73,34 @@ function wr_save_verse(mysqli $conn, ?array $existing, string $status, ?string $
     } else {
         $stmt = $conn->prepare('INSERT INTO bible_verses (reference, verse_text, translation, display_date, status, published_at, created_by, updated_by) VALUES (?,?,?,?,?,?,?,?)');
         $stmt->bind_param('ssssssii', $reference, $text, $translation, $displayDate, $status, $publishedAt, $uid, $uid);
+    }
+    if (!$stmt->execute()) throw new RuntimeException($stmt->error);
+    $id = $existing ? (int)$existing['id'] : (int)$stmt->insert_id;
+    $stmt->close();
+    // Added by database/word_and_finance_access.sql; the form only sends them once the columns exist.
+    if (isset($_POST['reflection'], $_POST['prayer_point'])) {
+        $reflection = mc_post_text('reflection', 'Reflection', 5000) ?: null;
+        $prayer = mc_post_text('prayer_point', 'Prayer', 1000) ?: null;
+        $stmt = $conn->prepare('UPDATE bible_verses SET reflection=?, prayer_point=? WHERE id=?');
+        $stmt->bind_param('ssi', $reflection, $prayer, $id);
+        if (!$stmt->execute()) throw new RuntimeException($stmt->error);
+        $stmt->close();
+    }
+}
+
+function wr_save_prayer(mysqli $conn, ?array $existing, string $status, ?string $publishedAt, int $uid): void
+{
+    $title = mc_post_text('title', 'Prayer title', 180, true);
+    $category = mc_post_text('prayer_category', 'Prayer category', 80);
+    $text = mc_post_text('prayer_text', 'Prayer text', 12000, true);
+    $reference = mc_post_text('scripture_reference', 'Scripture reference', 180);
+    if ($existing) {
+        $id = (int)$existing['id'];
+        $stmt = $conn->prepare('UPDATE church_prayers SET title=?,prayer_category=?,prayer_text=?,scripture_reference=?,status=?,published_at=?,updated_by=? WHERE id=?');
+        $stmt->bind_param('ssssssii', $title, $category, $text, $reference, $status, $publishedAt, $uid, $id);
+    } else {
+        $stmt = $conn->prepare('INSERT INTO church_prayers (title,prayer_category,prayer_text,scripture_reference,status,published_at,created_by,updated_by) VALUES (?,?,?,?,?,?,?,?)');
+        $stmt->bind_param('ssssssii', $title, $category, $text, $reference, $status, $publishedAt, $uid, $uid);
     }
     if (!$stmt->execute()) throw new RuntimeException($stmt->error);
     $stmt->close();
@@ -171,10 +229,10 @@ function wr_save_service_order(mysqli $conn, ?array $existing, string $status, ?
 try {
     if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') throw new RuntimeException('Invalid request.');
     ce_verify_csrf();
-    if (!mc_tables_ready($conn, array_values(WR_TABLES))) throw new RuntimeException('Run database/member_content.sql first.');
+    if (!mc_tables_ready($conn, [$table])) throw new RuntimeException('Run database/' . (['faith' => 'faith_growth', 'prayers' => 'church_prayers'][$resource] ?? 'member_content') . '.sql first.');
     $action = (string)($_POST['action'] ?? '');
     $uid = ce_user_id();
-    $label = ['verses' => 'Bible verse', 'order_of_service' => 'Service Program', 'hymns' => 'Song'][$resource];
+    $label = ['faith' => 'Lesson', 'verses' => 'Bible verse', 'prayers' => 'Church Prayer', 'order_of_service' => 'Service Program', 'hymns' => 'Song'][$resource];
 
     if ($action === 'save_bulk') {
         $entries = json_decode((string)($_POST['entries'] ?? ''), true);
@@ -195,6 +253,7 @@ try {
                 $publishedAt = mc_published_at($status, null, null);
                 match ($resource) {
                     'verses' => wr_save_verse($conn, null, $status, $publishedAt, $uid),
+                    'prayers' => wr_save_prayer($conn, null, $status, $publishedAt, $uid),
                     'hymns' => wr_save_hymn($conn, null, $status, $publishedAt, $uid),
                     'order_of_service' => wr_save_service_order($conn, null, $status, $publishedAt, $uid),
                 };
@@ -212,7 +271,9 @@ try {
         $status = mc_post_status();
         $publishedAt = mc_published_at($status, $existing['status'] ?? null, $existing['published_at'] ?? null);
         match ($resource) {
+            'faith' => wr_save_faith($conn, $existing, $status, $publishedAt, $uid),
             'verses' => wr_save_verse($conn, $existing, $status, $publishedAt, $uid),
+            'prayers' => wr_save_prayer($conn, $existing, $status, $publishedAt, $uid),
             'hymns' => wr_save_hymn($conn, $existing, $status, $publishedAt, $uid),
             'order_of_service' => wr_save_service_order($conn, $existing, $status, $publishedAt, $uid),
         };

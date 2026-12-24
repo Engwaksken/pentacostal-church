@@ -71,7 +71,8 @@ include '../includes/sidebar.php';
   </div>
 </div>
 
-<div class="stats-grid module-stats-grid">
+<?php $seeTotals = can_view_financials(); ?>
+<div class="stats-grid module-stats-grid"<?= $seeTotals ? '' : ' style="display:none"' ?>>
   <button type="button" class="stat-card stat-card-click" data-detail="total" title="Open the list"><div class="stat-icon"><i class="fas fa-hand-holding-heart"></i></div><div><div class="stat-value" id="stTotal">UGX 0</div><div class="stat-label">Total Pledged</div></div></button>
   <button type="button" class="stat-card success stat-card-click" data-detail="paid" title="Open the list"><div class="stat-icon"><i class="fas fa-coins"></i></div><div><div class="stat-value" id="stPaid">UGX 0</div><div class="stat-label">Total Paid</div></div></button>
   <button type="button" class="stat-card success stat-card-click" data-detail="month" title="Open the list"><div class="stat-icon"><i class="fas fa-calendar-check"></i></div><div><div class="stat-value" id="stThisMonth">UGX 0</div><div class="stat-label">Paid This Month (<?= ph(date('F Y')) ?>)</div></div></button>

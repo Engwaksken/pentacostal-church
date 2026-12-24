@@ -530,6 +530,15 @@ window.BulkMessagingConfig = {
         });
     }
 
+    // Opened from another page for one department, e.g. Daily Word Reading.
+    const linkedDepartment = new URLSearchParams(location.search).get('department');
+    const linkedSelect = qs('#department_id');
+    if (recipientGroup && linkedSelect && linkedDepartment && [...linkedSelect.options].some(o => o.value === linkedDepartment)) {
+        recipientGroup.value = 'department';
+        linkedSelect.value = linkedDepartment;
+        recipientGroup.dispatchEvent(new Event('change'));
+    }
+
     const departmentSelect = qs('#department_id');
     if (departmentSelect) {
         departmentSelect.addEventListener('change', () => {

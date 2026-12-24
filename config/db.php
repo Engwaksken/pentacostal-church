@@ -1,6 +1,8 @@
 <?php
 // Database login comes from the .env file at the site root (see .env.example); never commit live credentials.
 require_once __DIR__ . '/env.php';
+require_once __DIR__ . '/../includes/error-page.php';
+app_handle_errors();
 if (env('DB_NAME') === null || env('DB_USER') === null) {
     error_log('Database settings missing: set DB_HOST, DB_NAME, DB_USER and DB_PASS in ' . dirname(__DIR__) . '/.env');
     http_response_code(500);
@@ -10,9 +12,13 @@ define('DB_HOST', env('DB_HOST', 'localhost'));
 define('DB_USER', env('DB_USER'));
 define('DB_PASS', env('DB_PASS', ''));
 define('DB_NAME', env('DB_NAME'));
-$conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
-if ($conn->connect_error) {
-    die("<div style='padding:20px;color:red;font-family:sans-serif;'><strong>DB Error:</strong> ".$conn->connect_error."</div>");
+try {
+    $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+    if ($conn->connect_error) throw new RuntimeException($conn->connect_error);
+} catch (Throwable $e) {
+    error_log('Database connection failed: ' . $e->getMessage());
+    if (PHP_SAPI === 'cli') exit('Database connection failed: ' . $e->getMessage() . "\n");
+    app_error_page(503);
 }
 $conn->set_charset("utf8mb4");
 
