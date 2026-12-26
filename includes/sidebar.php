@@ -998,8 +998,8 @@ $memberId =
         navLink(
             $sidebarBaseUrl .
             'member/notebook.php',
-            'fa-book',
-            'My Notebook',
+            'fa-pen',
+            'My Notes',
             $dir,
             $cur,
             'notebook.php',
@@ -1406,6 +1406,20 @@ $memberId =
             'appointments',
             'dashboard.view'
         );
+
+        if (current_member_id() > 0) {
+
+            navLink(
+                $sidebarBaseUrl .
+                'member/notebook.php',
+                'fa-pen',
+                'My Notes',
+                $dir,
+                $cur,
+                'notebook.php',
+                'member.notebook.manage'
+            );
+        }
 
         ?>
 

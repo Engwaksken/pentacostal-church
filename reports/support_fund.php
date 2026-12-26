@@ -103,7 +103,7 @@ td{padding:5px;border-bottom:1px solid #e5e7eb}
 <table class="sign">
 <tr>
   <td><span>Treasurer</span></td>
-  <td><span>Vicar / Priest in Charge</span></td>
+  <td><span>Church Pastor</span></td>
   <td><span>Date</span></td>
 </tr>
 </table>

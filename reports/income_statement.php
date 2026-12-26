@@ -367,7 +367,7 @@ ob_start();
 <div class="sig-block">
   <div class="sig-cell"><div class="sig-line">Prepared by: _____________________<br>Name &amp; Signature / Date</div></div>
   <div class="sig-cell"><div class="sig-line">Reviewed by: _____________________<br>Treasurer / Date</div></div>
-  <div class="sig-cell"><div class="sig-line">Approved by: _____________________<br>Vicar / Date</div></div>
+  <div class="sig-cell"><div class="sig-line">Approved by: _____________________<br>Church Pastor / Date</div></div>
 </div>
 
 <div class="footer">

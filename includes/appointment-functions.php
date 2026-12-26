@@ -30,7 +30,7 @@ function appointment_targets(mysqli $conn): array
 {
     $targets = [];
     $roleLabels = [
-        'vicar'=>'Vicar', 'pastor'=>'Pastor', 'priest'=>'Priest', 'lay_leader'=>'Lay Leader',
+        'vicar'=>'Church Pastor', 'pastor'=>'Pastor', 'priest'=>'Church Pastor', 'lay_leader'=>'Lay Leader',
         'lay leader'=>'Lay Leader', 'lay_reader'=>'Lay Reader', 'lay reader'=>'Lay Reader', 'layreader'=>'Lay Reader', 'rector'=>'Rector',
         'archdeacon'=>'Archdeacon', 'bishop'=>'Bishop', 'secretary'=>'Secretary',
         'treasurer'=>'Treasurer', 'youth_leader'=>'Youth Leader', 'youth leader'=>'Youth Leader',

@@ -335,7 +335,7 @@ td{padding:5px 8px;border-bottom:1px solid #eee}
 <div class="sig-block">
   <div class="sig-cell"><div class="sig-line">Prepared by: _______________<br>Name &amp; Signature / Date</div></div>
   <div class="sig-cell"><div class="sig-line">Reviewed by: _______________<br>Treasurer / Date</div></div>
-  <div class="sig-cell"><div class="sig-line">Approved by: _______________<br>Vicar / Date</div></div>
+  <div class="sig-cell"><div class="sig-line">Approved by: _______________<br>Church Pastor / Date</div></div>
 </div>
 
 <div class="footer">

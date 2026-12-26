@@ -351,7 +351,7 @@ foreach ($members as $m) {
                 <datalist id="signatoryTitleOptions">
                     <option value="Senior Pastor"><option value="Pastor"><option value="Assistant Pastor"><option value="Bishop">
                     <option value="Overseer"><option value="Church Secretary"><option value="Church Administrator"><option value="Elder">
-                    <option value="The Vicar / Officiating Clergy"><option value="Officiating Minister">
+                    <option value="Church Pastor"><option value="Officiating Minister">
                 </datalist>
             </div>
             <div class="bap-modal-footer">

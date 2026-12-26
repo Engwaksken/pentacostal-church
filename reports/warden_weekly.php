@@ -176,9 +176,9 @@ td{padding:5px;border-bottom:1px solid #e5e7eb;vertical-align:top}
 <table class="sign">
 <tr>
   <td><span>People's Warden</span></td>
-  <td><span>Vicar's Warden</span></td>
+  <td><span>Pastor's Warden</span></td>
   <td><span>Treasurer</span></td>
-  <td><span>Vicar / Priest in Charge</span></td>
+  <td><span>Church Pastor</span></td>
 </tr>
 </table>
 </body>
