@@ -3,6 +3,7 @@ declare(strict_types=1);
 $pageTitle = 'Service Program';
 require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/_helpers.php';
+require_once __DIR__ . '/../includes/member-feed.php';
 require_permission('member.worship.view');
 
 // Members only ever see published service programs.
@@ -33,6 +34,7 @@ require_once __DIR__ . '/../includes/sidebar.php';
 <div class="content-area member-module-page">
 <div class="member-module-header">
   <div><h2><i class="fas fa-list-ol"></i> Service Program</h2><p>Follow the service as it happens.</p></div>
+  <?php $order ? member_service_note_button((string)$order['title'], (string)$order['service_date']) : member_service_note_button(); ?>
 </div>
 <?php if (!$order): ?>
   <div class="member-module-card"><div class="member-module-body"><div class="member-empty"><i class="fas fa-list-ol"></i>No service program has been published yet.</div></div></div>

@@ -3,6 +3,7 @@ declare(strict_types=1);
 $pageTitle = 'Live & Recorded Services';
 require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/_helpers.php';
+require_once __DIR__ . '/../includes/member-feed.php';
 require_permission('member.services.view');
 
 $rows = [];
@@ -38,6 +39,7 @@ require_once __DIR__ . '/../includes/sidebar.php';
 <div class="content-area member-module-page">
 <div class="member-module-header">
   <div><h2><i class="fas fa-video"></i> Live & Recorded Services</h2><p>Join live services and watch available recordings.</p></div>
+  <?php member_service_note_button(); ?>
 </div>
 <div class="stats-grid module-stats-grid">
   <?php foreach ($stats as $stat): ?>

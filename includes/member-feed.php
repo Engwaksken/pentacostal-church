@@ -58,6 +58,14 @@ function member_note_button(string $title, string $class = 'mf-action', string $
     ?><a class="<?= mf_e($class) ?>" href="<?= mf_e(member_note_url($title)) ?>"><i class="fas fa-pen" aria-hidden="true"></i> <span><?= mf_e($label) ?></span></a><?php
 }
 
+/** Opens a new note for a service, titled with its name and date. $date is Y-m-d; empty means today. */
+function member_service_note_button(string $service = 'Service notes', string $date = ''): void
+{
+    if (!current_user_can('member.notebook.manage')) return;
+    $day = $date !== '' ? date('j M Y', (int)strtotime($date)) : church_now()->format('j M Y');
+    member_note_button($service . ' - ' . $day, 'btn btn-primary', 'Take service notes');
+}
+
 /** Lines of text as a list, without the numbers or bullets they were typed with. */
 function member_lines(string $text): array
 {

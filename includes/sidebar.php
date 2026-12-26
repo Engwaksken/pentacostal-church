@@ -871,6 +871,17 @@ $memberId =
             'dashboard.view'
         );
 
+        navLink(
+            $sidebarBaseUrl .
+            'member/notebook.php',
+            'fa-pen',
+            'My Notes',
+            $dir,
+            $cur,
+            'notebook.php',
+            'member.notebook.manage'
+        );
+
         ?>
 
 
@@ -993,17 +1004,6 @@ $memberId =
             $cur,
             'annual-theme.php',
             'member.theme.view'
-        );
-
-        navLink(
-            $sidebarBaseUrl .
-            'member/notebook.php',
-            'fa-pen',
-            'My Notes',
-            $dir,
-            $cur,
-            'notebook.php',
-            'member.notebook.manage'
         );
 
         ?>

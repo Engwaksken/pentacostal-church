@@ -18,7 +18,7 @@ $stats = [
 include __DIR__ . '/../includes/sidebar.php';
 ?>
 <div class="main-content"><?php include __DIR__ . '/../includes/topbar.php'; ?><div class="content-area">
-<div class="mh-greet"><div><h2>Service Summaries</h2><p>What we heard on Sunday, and how to live it through the week.</p></div></div>
+<div class="mh-greet"><div><h2>Service Summaries</h2><p>What we heard on Sunday, and how to live it through the week.</p></div><?php member_service_note_button(); ?></div>
 <?php if (!$summaries): ?>
 <div class="mf-empty"><i class="fas fa-church" aria-hidden="true"></i><h3>No summaries yet</h3><p>The message from each service will appear here once it is published.</p><a class="btn btn-primary" href="<?= mf_e(BASE_URL . 'member/daily-word.php') ?>">Read the Word for Today</a></div>
 <?php else: mp_render_stats($stats); ?>
