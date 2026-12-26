@@ -48,23 +48,6 @@ $total_contrib = !$seeFinances ? 0 : fetchOne("SELECT COALESCE(SUM(amount),0) as
       </div>
     </div>
   </div>
-  <?php if (in_array(strtolower((string)($_SESSION['role'] ?? '')), ['treasurer', 'admin'], true)): ?>
-  <!-- Church Support Fund (treasurer only) -->
-  <div class="col-md-4 mb-4">
-    <div class="card report-card h-100">
-      <div class="card-body text-center">
-        <div class="report-icon" style="background:#b45309"><i class="fas fa-hand-holding-heart"></i></div>
-        <h5 class="mt-3">Church Support Fund (10%)</h5>
-        <p class="text-muted">10% of every Sunday's collection, offertory, tithe, thanksgiving and pledge payments.</p>
-        <div class="badge badge-warning mb-3">Treasurer only</div>
-        <div class="d-flex justify-content-center gap-2">
-          <a href="support_fund.php" class="btn btn-primary btn-sm"><i class="fas fa-eye"></i> Preview</a>
-          <a href="support_fund.php?pdf=1" class="btn btn-danger btn-sm"><i class="fas fa-file-pdf"></i> PDF</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <?php endif; ?>
   <!-- Members Report -->
   <div class="col-md-4 mb-4">
     <div class="card report-card h-100">

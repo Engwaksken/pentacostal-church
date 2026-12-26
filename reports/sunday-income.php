@@ -2,11 +2,9 @@
 declare(strict_types=1);
 
 /*
- * Money received, grouped by day, for the Church Support Fund and the warden's weekly report.
+ * Money received, grouped by day, for the warden's weekly report.
  * Each source is read only when its table exists, so a missing module does not break the reports.
  */
-
-const CHURCH_SUPPORT_FUND_RATE = 0.10;
 
 function si_table_exists(mysqli $conn, string $table): bool
 {

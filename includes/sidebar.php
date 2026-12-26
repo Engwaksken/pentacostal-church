@@ -2095,19 +2095,6 @@ $memberId =
             'reports.view'
         );
 
-        if (in_array(strtolower((string)($_SESSION['role'] ?? '')), ['treasurer', 'admin'], true)) {
-            navLink(
-                $sidebarBaseUrl .
-                'reports/support_fund.php',
-                'fa-hand-holding-heart',
-                'Church Support Fund',
-                $dir,
-                $cur,
-                'support_fund.php',
-                'reports.view'
-            );
-        }
-
         ?>
 
 
