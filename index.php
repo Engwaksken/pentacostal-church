@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/login.php';
+require_once __DIR__ . '/includes/app-links.php';
 require_once __DIR__ . '/includes/pwa.php';
 
 if (isset($_SESSION['user_id'])) {
@@ -195,6 +196,8 @@ $pwaBrand = pwa_branding();
       </button>
       <p class="login-install-help" id="installHelp" role="status" hidden></p>
     </div>
+
+    <?php app_store_buttons(app_store_links($conn)); ?>
 
     <div class="login-footer">
       <p style="margin-top:6px;">
