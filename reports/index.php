@@ -33,12 +33,12 @@ $total_contrib = !$seeFinances ? 0 : fetchOne("SELECT COALESCE(SUM(amount),0) as
 <h5 class="mb-3 text-muted"><i class="fas fa-print mr-1"></i> Document Reports</h5>
 <?php if ($seeFinances): ?><div class="alert alert-light border d-flex justify-content-between align-items-center"><span><i class="fas fa-receipt text-danger mr-2"></i>Record and review operating expenses</span><a href="../expenses/" class="btn btn-sm btn-primary">Manage Expenses</a></div><?php endif; ?>
 <div class="row">
-  <!-- Warden's Weekly Report -->
+  <!-- Users Weekly Report -->
   <div class="col-md-4 mb-4">
     <div class="card report-card h-100">
       <div class="card-body text-center">
         <div class="report-icon" style="background:#0f766e"><i class="fas fa-clipboard-list"></i></div>
-        <h5 class="mt-3"><?= $seeFinances ? "Warden's Weekly Report" : "Warden's Sunday Report" ?></h5>
+        <h5 class="mt-3"><?= $seeFinances ? "Users Weekly Report" : "Users Sunday Report" ?></h5>
         <p class="text-muted"><?= $seeFinances ? 'One week of offertory per service with who counted and witnessed it, other income, expenses and balance.' : 'The latest Sunday\'s offertory per service, with who counted and witnessed it, and the other collections of that day.' ?></p>
         <div class="badge badge-info mb-3"><?= $seeFinances ? 'Week of ' . date('d M', strtotime('monday this week')) : date('D d M', strtotime(finance_sunday())) ?></div>
         <div class="d-flex justify-content-center gap-2">

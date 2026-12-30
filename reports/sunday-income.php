@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /*
- * Money received, grouped by day, for the warden's weekly report.
+ * Money received, grouped by day, for the Users Weekly Report.
  * Each source is read only when its table exists, so a missing module does not break the reports.
  */
 

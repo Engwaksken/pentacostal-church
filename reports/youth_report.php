@@ -111,11 +111,7 @@ if ($totalResult !== false) {
 $generated = date('d M Y H:i');
 
 ob_start();
-include '../includes/header.php';
-include '../includes/sidebar.php';
 ?>
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -270,54 +266,13 @@ include '../includes/sidebar.php';
             font-size: 8px;
             text-align: center;
         }
-
-        .no-print {
-            margin-bottom: 15px;
-            text-align: right;
-        }
-
-        .download-button {
-            display: inline-block;
-            padding: 8px 14px;
-            color: #fff;
-            background: #4a1e8f;
-            border-radius: 4px;
-            font-size: 12px;
-            text-decoration: none;
-        }
-
-        @media print {
-            .no-print {
-                display: none;
-            }
-
-            body {
-                margin: 0;
-            }
-        }
     </style>
 </head>
 
 <body>
-<div class="main-content">
-<?php include '../includes/topbar.php'; ?>
-
-<div class="content-area">
-<?php if (!isset($_GET['pdf'])): ?>
-    <div class="no-print">
-        <a class="download-button" href="index.php" style="margin-right:8px">
-            <i class="fas fa-arrow-left"></i> Back to Reports
-        </a>
-        <a class="download-button" href="?pdf=1">
-            Download PDF
-        </a>
-    </div>
-<?php endif; ?>
-
 <table class="header-table">
     <tr>
         <td>
-            <div class="organisation-name"><?= e(strtoupper(APP_NAME)) ?></div>
             <div class="report-title">Youth Register &amp; Project Participation</div>
             <div class="subtitle">Youth Empowerment Programme</div>
         </td>
@@ -475,4 +430,25 @@ if (isset($_GET['pdf'])) {
     exit;
 }
 
-echo $html;
+$pageTitle = 'Youth Report';
+include '../includes/header.php';
+include '../includes/sidebar.php';
+?>
+<div class="main-content">
+<?php include '../includes/topbar.php'; ?>
+<div class="content-area">
+<div class="page-header">
+  <h2><i class="fas fa-user-graduate"></i> Youth Report</h2>
+  <div>
+    <a href="index.php" class="btn btn-secondary mr-1"><i class="fas fa-arrow-left"></i> Back to Reports</a>
+    <a href="?pdf=1" class="btn btn-danger"><i class="fas fa-file-pdf"></i> Download PDF</a>
+  </div>
+</div>
+<div class="card">
+  <div class="card-body p-0">
+    <iframe srcdoc="<?= e($html) ?>" style="width:100%;height:760px;border:none" title="Youth report"></iframe>
+  </div>
+</div>
+</div>
+</div>
+<?php include '../includes/footer.php'; ?>

@@ -423,7 +423,7 @@ $permissions = [];
 $permissionResult = $conn->query(
     'SELECT id, permission_key, permission_name, module_name' . ($hasCustomFlag ? ', is_custom' : ', 0 AS is_custom') . '
      FROM permissions
-     WHERE permission_key NOT LIKE "birds.%"
+     WHERE permission_key NOT LIKE "birds.%" AND permission_key NOT IN ("harvests.manage","member.harvests.view")
      ORDER BY module_name, permission_name'
 );
 
@@ -791,7 +791,7 @@ foreach ($permissions as $permission) {
             <div class="permission-add-fields">
                 <div>
                     <label for="permNameField">Permission name</label>
-                    <input type="text" id="permNameField" name="permission_name" class="form-control" maxlength="150" placeholder="e.g. View weekly warden report" required>
+                    <input type="text" id="permNameField" name="permission_name" class="form-control" maxlength="150" placeholder="e.g. View users weekly report" required>
                 </div>
                 <div>
                     <label for="permModuleField">Module</label>

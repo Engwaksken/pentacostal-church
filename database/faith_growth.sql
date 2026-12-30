@@ -150,12 +150,3 @@ SELECT r.role, p.id, 1
 FROM (SELECT DISTINCT LOWER(TRIM(role)) AS role FROM users WHERE LOWER(TRIM(role)) IN ('vicar','pastor','priest','priest_in_charge','vicar_priest_in_charge','reverend','archdeacon','bishop','secretary')) r
 JOIN permissions p ON p.permission_key = 'church_theme.manage'
 WHERE @is_new = 1;
-
-SET @is_new = (SELECT COUNT(*) = 0 FROM permissions WHERE permission_key = 'harvests.manage');
-INSERT INTO permissions(permission_key,permission_name,module_name) VALUES ('harvests.manage','Manage annual harvests','Member Content')
-ON DUPLICATE KEY UPDATE module_name=module_name;
-INSERT IGNORE INTO role_permissions(role,permission_id,allowed)
-SELECT r.role, p.id, 1
-FROM (SELECT DISTINCT LOWER(TRIM(role)) AS role FROM users WHERE LOWER(TRIM(role)) IN ('vicar','pastor','priest','priest_in_charge','vicar_priest_in_charge','reverend','archdeacon','bishop','secretary')) r
-JOIN permissions p ON p.permission_key = 'harvests.manage'
-WHERE @is_new = 1;

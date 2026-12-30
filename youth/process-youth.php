@@ -729,7 +729,8 @@ function youth_export_pdf(array $rows): void
     $options->set('defaultFont', 'DejaVu Sans');
 
     $dompdf = new \Dompdf\Dompdf($options);
-    $dompdf->loadHtml($html);
+    require_once __DIR__ . '/../reports/report-branding.php';
+    $dompdf->loadHtml(report_brand_html($html));
     $dompdf->setPaper('A4', 'landscape');
     $dompdf->render();
 

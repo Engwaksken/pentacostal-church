@@ -1,47 +1,45 @@
 <?php
-/** Apply configured church branding to a standalone printable report document. */
+declare(strict_types=1);
+
+require_once __DIR__ . '/../includes/receipt-branding.php';
+
+/**
+ * Puts the church letterhead on a complete report document, for PDFs (Dompdf) and for pages printed from the browser:
+ * logo, church name and subtitle at the top, a faint logo behind every page, and in PDFs the church name and page
+ * number at the bottom of every page. The standard purple and gold become the theme colours chosen in Settings.
+ */
 function report_brand_html(string $html): string
 {
     global $conn;
-    $name = defined('APP_NAME') ? APP_NAME : 'Church Management System';
-    $logo = '';
+    $brand = receipt_brand($conn);
+    $theme = site_brand();
+    $colour = static fn(string $key, string $default): string => preg_match('/^#[0-9a-fA-F]{6}$/', $theme[$key]) ? $theme[$key] : $default;
+    $primary = $colour('primary', '#4a1e8f');
+    $secondary = $colour('secondary', '#d4a017');
+    $html = str_ireplace(['#4a1e8f', '#d4a017'], [$primary, $secondary], $html);
 
-    if (isset($conn) && $conn instanceof mysqli) {
-        $result = @$conn->query("SELECT setting_key, setting_value FROM site_settings WHERE setting_key IN ('site_name','site_logo')");
-        if ($result) {
-            while ($row = $result->fetch_assoc()) {
-                if ($row['setting_key'] === 'site_name' && trim((string)$row['setting_value']) !== '') $name = trim($row['setting_value']);
-                if ($row['setting_key'] === 'site_logo') $logo = trim((string)$row['setting_value']);
-            }
-        }
-    }
+    $e = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+    $logo = $brand['logo'] !== '' ? '<td class="report-brand-logo"><img src="' . $brand['logo'] . '" alt=""></td>' : '';
+    $subtitle = $brand['subtitle'] !== '' ? '<div class="report-brand-subtitle">' . $e($brand['subtitle']) . '</div>' : '';
+    // A table, because Dompdf has no flexbox. The fixed parts repeat on every page.
+    $letterhead = receipt_watermark_html($conn)
+        . '<div class="report-brand-footer">' . $e($brand['name']) . ' &nbsp;|&nbsp; Page <span class="report-brand-page"></span></div>'
+        . '<table class="report-brand-header"><tr>' . $logo . '<td><div class="report-brand-name">' . $e($brand['name']) . '</div>' . $subtitle . '</td></tr></table>';
+    $styles = '<style>' . receipt_brand_css()
+        . 'table.report-brand-header{width:100%;table-layout:auto;border-collapse:collapse;margin:0 0 14px;border:0;border-bottom:3px solid ' . $primary . '}'
+        . 'table.report-brand-header td{border:0;padding:0 0 9px;background:none;text-align:left;vertical-align:middle}'
+        . 'table.report-brand-header td.report-brand-logo{width:78px}'
+        . '.report-brand-logo img{height:58px;width:auto;max-width:none}'
+        . '.report-brand-name{font-size:19px;line-height:1.2;font-weight:bold;color:' . $primary . '}'
+        . '.report-brand-subtitle{font-size:11px;color:#555;margin-top:3px}'
+        . '.report-brand-footer{display:none}'
+        . '@media dompdf{@page{margin-bottom:46px}'
+        . '.report-brand-footer{display:block;position:fixed;bottom:-26px;left:0;right:0;text-align:center;font-size:8px;color:#666}'
+        . '.report-brand-page:after{content:counter(page)}}</style>';
 
-    $logoData = '';
-    if ($logo !== '' && !preg_match('~^https?://~i', $logo)) {
-        $path = realpath(__DIR__ . '/../' . ltrim(str_replace('\\', '/', $logo), '/'));
-        if ($path && is_file($path)) {
-            $extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
-            $mime = ['jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', 'svg' => 'image/svg+xml'][$extension] ?? '';
-            if ($mime !== '') $logoData = 'data:' . $mime . ';base64,' . base64_encode((string)file_get_contents($path));
-        }
-    }
-    // Dompdf can fetch remote logos when enabled; printable browser reports use the configured URL too.
-    if ($logoData === '' && preg_match('~^https?://~i', $logo)) $logoData = $logo;
-
-    $primary = function_exists('site_brand') ? site_brand()['primary'] : '#4a1e8f';
-    if (!preg_match('/^#[0-9a-fA-F]{6}$/', $primary)) $primary = '#4a1e8f';
-    $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
-    $logoHtml = $logoData !== '' ? '<img class="report-brand-logo" src="' . htmlspecialchars($logoData, ENT_QUOTES, 'UTF-8') . '" alt="' . $safeName . ' logo">' : '';
-    $watermark = $logoData !== '' ? '<div class="report-brand-watermark"><img src="' . htmlspecialchars($logoData, ENT_QUOTES, 'UTF-8') . '" alt=""></div>' : '';
-    $title = '';
-    if (preg_match('~<title[^>]*>(.*?)</title>~is', $html, $match)) $title = trim(strip_tags($match[1]));
-    $header = '<div class="report-brand-header">' . $logoHtml . '<div><div class="report-brand-name">' . $safeName . '</div><div class="report-brand-subtitle">' . htmlspecialchars($title ?: 'Official Report', ENT_QUOTES, 'UTF-8') . '</div></div></div>';
-    $styles = '<style>.report-brand-header{display:flex;align-items:center;gap:12px;padding:0 0 12px;margin:0 0 16px;border-bottom:2px solid ' . $primary . ';position:relative;z-index:1}.report-brand-logo{width:auto;height:auto;max-width:78px;max-height:66px;object-fit:contain}.report-brand-name{font-size:19px;font-weight:700;color:' . $primary . '}.report-brand-subtitle{font-size:11px;color:#666;margin-top:3px}.report-brand-watermark{position:fixed;top:30%;left:20%;width:60%;height:40%;text-align:center;z-index:-1;opacity:.055}.report-brand-watermark img{max-width:100%;max-height:100%;object-fit:contain}@media print{.report-brand-watermark{position:fixed}}@media screen{.report-brand-watermark{pointer-events:none}}</style>';
-
-    if (stripos($html, '</head>') !== false) $html = preg_replace('~</head>~i', $styles . '</head>', $html, 1);
-    if (preg_match('~<body([^>]*)>~i', $html, $body, PREG_OFFSET_CAPTURE)) {
-        $position = $body[0][1] + strlen($body[0][0]);
-        $html = substr_replace($html, $watermark . $header, $position, 0);
+    if (stripos($html, '</head>') !== false) $html = substr_replace($html, $styles, stripos($html, '</head>'), 0);
+    if (preg_match('~<body[^>]*>~i', $html, $body, PREG_OFFSET_CAPTURE)) {
+        $html = substr_replace($html, $letterhead, $body[0][1] + strlen($body[0][0]), 0);
     }
     return $html;
 }

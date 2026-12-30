@@ -81,6 +81,7 @@ function pdf_out(string $filename, string $html): void
     }
 
     require_once $autoload;
+    require_once __DIR__ . '/../reports/report-branding.php';
 
     $options = new \Dompdf\Options();
     $options->set('defaultFont', 'DejaVu Sans');
@@ -88,7 +89,7 @@ function pdf_out(string $filename, string $html): void
     $options->set('isPhpEnabled', false);
 
     $dompdf = new \Dompdf\Dompdf($options);
-    $dompdf->loadHtml($html, 'UTF-8');
+    $dompdf->loadHtml(report_brand_html($html), 'UTF-8');
     $dompdf->setPaper('A4', 'landscape');
     $dompdf->render();
 
@@ -512,7 +513,7 @@ function build_pdf_html(array $members, string $search, string $status): string
 </head>
 <body>
 <div class="hdr">
-  <h1>&#9995; Church Members Report</h1>
+  <h1>Church Members Report</h1>
   <p>Generated: ' . $genDate . ' &nbsp;&bull;&nbsp; Total records: ' . $totalCnt . $filterNote . '</p>
 </div>
 <table>

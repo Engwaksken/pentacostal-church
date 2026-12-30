@@ -146,8 +146,6 @@ $directoryTitles = [
 
     'announcements'     => 'Announcements',
 
-    'harvests'          => 'Annual Harvests',
-
 
     /* --------------------------------------------------------
      * Reports
@@ -228,8 +226,6 @@ $fileTitles = [
     'announcements'      => 'Announcements',
 
     'annual-theme'       => 'Annual Church Theme',
-
-    'harvests'           => 'Church Harvests',
 
 
     /* Member Portal */

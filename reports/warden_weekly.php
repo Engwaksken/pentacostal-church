@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /*
- * Weekly report for the church warden: one week (Monday to Sunday) of offertory per service with the
+ * Users Weekly Report: one week (Monday to Sunday) of offertory per service with the
  * names of who counted and who witnessed it, the other income, the expenses, and the balance.
  * Staff who are not top leaders get the latest Sunday's collections only: no other day, expenses or balance.
  */
@@ -46,7 +46,7 @@ $from = $monday->format('Y-m-d');
 $to = $sunday->format('Y-m-d');
 $sundayOnly = finance_scope_date();
 if ($sundayOnly !== null) $from = $to = $sundayOnly;
-$reportTitle = $sundayOnly !== null ? "Warden's Sunday Report" : "Warden's Weekly Report";
+$reportTitle = $sundayOnly !== null ? "Users Sunday Report" : "Users Weekly Report";
 
 // Offertory per service, with names instead of pledge numbers for counted / witnessed by.
 $offertory = ww_rows($conn, 'offertory', 'SELECT * FROM offertory WHERE service_date BETWEEN ? AND ? ORDER BY service_date, id', $from, $to);
@@ -175,8 +175,8 @@ td{padding:5px;border-bottom:1px solid #e5e7eb;vertical-align:top}
 <?php endif; ?>
 <table class="sign">
 <tr>
-  <td><span>People's Warden</span></td>
-  <td><span>Pastor's Warden</span></td>
+  <td><span>Church Elder</span></td>
+  <td><span>Church Deacon</span></td>
   <td><span>Treasurer</span></td>
   <td><span>Church Pastor</span></td>
 </tr>
@@ -188,7 +188,7 @@ require_once __DIR__ . '/report-branding.php';
 $html = report_brand_html((string)ob_get_clean());
 
 if (isset($_GET['pdf'])) {
-    si_stream_pdf($html, ($sundayOnly !== null ? 'Warden_Sunday_Report_' . date('Ymd', strtotime($sundayOnly)) : 'Warden_Weekly_Report_' . $monday->format('Ymd')) . '.pdf', 'landscape');
+    si_stream_pdf($html, ($sundayOnly !== null ? 'Users_Sunday_Report_' . date('Ymd', strtotime($sundayOnly)) : 'Users_Weekly_Report_' . $monday->format('Ymd')) . '.pdf', 'landscape');
 }
 
 $pageTitle = $reportTitle;
@@ -223,7 +223,7 @@ $next = $monday->modify('+7 days')->format('Y-m-d');
 
   <div class="card">
     <div class="card-body p-0">
-      <iframe srcdoc="<?= ww_e($html) ?>" style="width:100%;height:760px;border:none" title="Warden's weekly report"></iframe>
+      <iframe srcdoc="<?= ww_e($html) ?>" style="width:100%;height:760px;border:none" title="<?= ww_e($reportTitle) ?>"></iframe>
     </div>
   </div>
 </div>

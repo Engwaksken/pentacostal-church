@@ -43,6 +43,26 @@ if (!function_exists('site_setting')) {
         ];
     }
 
+    /** How strongly an uploaded background is faded towards the background colour, in percent => label. */
+    function site_background_fades(): array
+    {
+        return [75 => 'Strong (best for photos)', 50 => 'Medium', 25 => 'Light', 0 => 'None (picture as it is)'];
+    }
+
+    function site_background_fade(): int
+    {
+        $fade = (int)site_setting('background_fade', '75');
+        return isset(site_background_fades()[$fade]) ? $fade : 75;
+    }
+
+    /** The background picture uploaded in Settings for 'web' or 'app'; '' when the standard graphics are used. */
+    function site_background_url(string $for): string
+    {
+        $path = site_setting($for . '_background');
+        if (!preg_match('~^assets/uploads/settings/[A-Za-z0-9_.-]+$~', $path) || !is_file(dirname(__DIR__) . '/' . $path)) return '';
+        return (defined('BASE_URL') ? rtrim(BASE_URL, '/') . '/' : '/') . $path;
+    }
+
     /**
      * The Settings theme colours as CSS variables, for any page's <head> (after its stylesheets).
      * Logged-in pages get this through includes/header.php; standalone public pages print it themselves.
@@ -62,9 +82,12 @@ if (!function_exists('site_setting')) {
         };
         $p = $brand['primary'];
         $a = $brand['secondary'];
+        $picture = site_background_url('web');
+        $veil = 'color-mix(in srgb,var(--bg) ' . site_background_fade() . '%,transparent)';
+        $background = $picture === '' ? '' : 'body::before{background:linear-gradient(' . $veil . ',' . $veil . '),url("' . $picture . '") center/cover no-repeat}';
         return '<style>:root{--primary:' . $p . ';--primary-dk:' . $shade($p, -30) . ';--primary-lt:' . $shade($p, 20)
             . ';--primary-fade:color-mix(in srgb,' . $p . ' 8%,transparent);--accent:' . $a . ';--accent-lt:' . $shade($a, 20)
-            . ';--bg:' . $brand['background'] . ';--text:' . $brand['text'] . '}</style>' . site_font_css();
+            . ';--bg:' . $brand['background'] . ';--text:' . $brand['text'] . '}' . $background . '</style>' . site_font_css();
     }
 
     /** Font families admins can choose on the Appearance tab. 'google' fonts are loaded from Google Fonts. */

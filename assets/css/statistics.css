@@ -5,7 +5,7 @@
   .users-summary-grid, .attendance-stats-grid, .attendance-view-stats,
   .baptism-stats-grid, .contrib-stats-grid, .ev-stats-grid, .ss-stats-grid,
   .dept-stats-grid, .ce-stats, .gateway-stats-grid, .payment-stats-grid,
-  .activity-stats-grid, .fin-stats-grid, .harvest-stats-grid, .pledge-stats-grid) {
+  .activity-stats-grid, .fin-stats-grid, .pledge-stats-grid) {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   align-items: stretch;
@@ -104,7 +104,7 @@
     .users-summary-grid, .attendance-stats-grid, .attendance-view-stats,
     .baptism-stats-grid, .contrib-stats-grid, .ev-stats-grid, .ss-stats-grid,
     .dept-stats-grid, .ce-stats, .gateway-stats-grid, .payment-stats-grid,
-    .activity-stats-grid, .fin-stats-grid, .harvest-stats-grid, .pledge-stats-grid,
+    .activity-stats-grid, .fin-stats-grid, .pledge-stats-grid,
     .dashboard-stat-grid) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
@@ -116,7 +116,7 @@
     .users-summary-grid, .attendance-stats-grid, .attendance-view-stats,
     .baptism-stats-grid, .contrib-stats-grid, .ev-stats-grid, .ss-stats-grid,
     .dept-stats-grid, .ce-stats, .gateway-stats-grid, .payment-stats-grid,
-    .activity-stats-grid, .fin-stats-grid, .harvest-stats-grid, .pledge-stats-grid,
+    .activity-stats-grid, .fin-stats-grid, .pledge-stats-grid,
     .dashboard-stat-grid) {
     grid-template-columns: minmax(0, 1fr) !important;
   }

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once '../config/config.php';
-require_once '../includes/church-book-functions.php';
+require_once '../includes/church-book-functions.php'; require_once '../reports/report-branding.php';
 requireLogin();
 cb_require_permission('converts.view');
 if (!isset($conn) || !($conn instanceof mysqli)) die('Database connection not found.');
@@ -44,13 +44,12 @@ $followups = cb_fetch_all(
     [$id]
 );
 
-$site = cb_site_setting($conn,'site_name','Church Management System');
 $e = static fn($v): string => htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');
 $yesNo = static fn($v): string => (int)$v === 1 ? 'Yes' : 'No';
 
 $html = '<!doctype html><html><head><meta charset="utf-8"><style>
-@page{margin:28px 32px}body{font-family:DejaVu Sans,sans-serif;color:#172033;font-size:10px}h1,h2,h3,p{margin:0}h2{text-align:center;font-size:15px}h1{text-align:center;font-size:21px;margin:5px 0}.sub{text-align:center;color:#667085;font-size:8px}.section{margin-top:15px;border-bottom:2px solid #05645b;color:#05645b;font-weight:bold;font-size:11px;padding-bottom:4px}.grid{width:100%;border-collapse:collapse;margin-top:7px}.grid td{width:50%;padding:5px 7px;border:1px solid #d8dee5;vertical-align:top}.label{font-size:7px;text-transform:uppercase;color:#667085;font-weight:bold}.value{margin-top:2px}.box{border:1px solid #d8dee5;padding:8px;margin-top:7px;min-height:35px}.timeline{width:100%;border-collapse:collapse;margin-top:7px}.timeline th,.timeline td{border:1px solid #cbd2d9;padding:5px;vertical-align:top}.timeline th{background:#edf4f2;text-align:left;font-size:8px}.signatures{width:100%;margin-top:28px;border-collapse:collapse}.signatures td{width:50%;padding:18px 18px 0}.line{border-top:1px solid #444;padding-top:4px;text-align:center;font-size:8px}.footer{position:fixed;bottom:-12px;left:0;right:0;text-align:center;color:#98a2b3;font-size:7px}</style></head><body>';
-$html .= '<h2>'.$e($site).'</h2><h1>Convert &amp; Nurture Record</h1><p class="sub">Record #CN-'.str_pad((string)$row['id'],6,'0',STR_PAD_LEFT).' · Generated '.date('d M Y').'</p>';
+@page{margin:28px 32px}body{font-family:DejaVu Sans,sans-serif;color:#172033;font-size:10px}h1,h2,h3,p{margin:0}h2{text-align:center;font-size:15px}h1{text-align:center;font-size:21px;margin:5px 0}.sub{text-align:center;color:#667085;font-size:8px}.section{margin-top:15px;border-bottom:2px solid #4a1e8f;color:#4a1e8f;font-weight:bold;font-size:11px;padding-bottom:4px}.grid{width:100%;border-collapse:collapse;margin-top:7px}.grid td{width:50%;padding:5px 7px;border:1px solid #d8dee5;vertical-align:top}.label{font-size:7px;text-transform:uppercase;color:#667085;font-weight:bold}.value{margin-top:2px}.box{border:1px solid #d8dee5;padding:8px;margin-top:7px;min-height:35px}.timeline{width:100%;border-collapse:collapse;margin-top:7px}.timeline th,.timeline td{border:1px solid #cbd2d9;padding:5px;vertical-align:top}.timeline th{background:#edf4f2;text-align:left;font-size:8px}.signatures{width:100%;margin-top:28px;border-collapse:collapse}.signatures td{width:50%;padding:18px 18px 0}.line{border-top:1px solid #444;padding-top:4px;text-align:center;font-size:8px}.footer{position:fixed;bottom:-12px;left:0;right:0;text-align:center;color:#98a2b3;font-size:7px}</style></head><body>';
+$html .= '<h1>Convert &amp; Nurture Record</h1><p class="sub">Record #CN-'.str_pad((string)$row['id'],6,'0',STR_PAD_LEFT).' · Generated '.date('d M Y').'</p>';
 
 $html .= '<div class="section">Convert Details</div><table class="grid">';
 $details = [
@@ -88,13 +87,13 @@ foreach ($followups as $f) {
 $html .= '</tbody></table>';
 
 $html .= '<table class="signatures"><tr><td><div class="line">Assigned Nurture Member</div></td><td><div class="line">Pastor / Ministry Leader</div></td></tr><tr><td><div class="line">Convert</div></td><td><div class="line">Date / Church Stamp</div></td></tr></table>';
-$html .= '<div class="footer">'.$e($site).' · Converts &amp; Nurture</div></body></html>';
+$html .= '<div class="footer">Converts &amp; Nurture</div></body></html>';
 
 $options = new Options();
 $options->set('isHtml5ParserEnabled', true);
 $options->set('defaultFont', 'DejaVu Sans');
 $pdf = new Dompdf($options);
-$pdf->loadHtml($html,'UTF-8');
+$pdf->loadHtml(report_brand_html($html),'UTF-8');
 $pdf->setPaper('A4','portrait');
 $pdf->render();
 $safeName = preg_replace('/[^A-Za-z0-9_-]+/','-',trim((string)$row['full_name'])) ?: 'convert';

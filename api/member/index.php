@@ -101,6 +101,8 @@ function mapi_action_branding(mysqli $conn): never
         'subtitle' => mapi_setting($conn, 'site_subtitle', ''),
         'logo_url' => $logo,
         'colors' => $colors,
+        'background_url' => site_background_url('app'),
+        'background_fade' => site_background_fade(),
     ]]);
 }
 

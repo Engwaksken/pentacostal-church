@@ -65,6 +65,7 @@ function fr_pdf_out(string $filename, string $html): void
     }
 
     require_once $autoload;
+    require_once __DIR__ . '/../reports/report-branding.php';
 
     $options = new \Dompdf\Options();
     $options->set('defaultFont', 'DejaVu Sans');
@@ -72,7 +73,7 @@ function fr_pdf_out(string $filename, string $html): void
     $options->set('isPhpEnabled', false);
 
     $dompdf = new \Dompdf\Dompdf($options);
-    $dompdf->loadHtml($html, 'UTF-8');
+    $dompdf->loadHtml(report_brand_html($html), 'UTF-8');
     $dompdf->setPaper('A4', 'landscape');
     $dompdf->render();
 
@@ -321,7 +322,7 @@ function fr_build_campaigns_pdf(array $campaigns, string $statusFilter): string
 
     return '<!DOCTYPE html><html><head><meta charset="utf-8">' . fr_pdf_styles() . '</head><body>
 <div class="hdr">
-  <h1>&#128226; Fundraising Campaigns Report</h1>
+  <h1>Fundraising Campaigns Report</h1>
   <p>' . $subtitle . ' &bull; Total: ' . $total . ' &bull; Generated: ' . $genDate . '</p>
 </div>
 <div class="summary">
@@ -405,7 +406,7 @@ function fr_build_collections_pdf(mysqli $conn, int $campaignId, array $collecti
 
     return '<!DOCTYPE html><html><head><meta charset="utf-8">' . fr_pdf_styles() . '</head><body>
 <div class="hdr">
-  <h1>&#128176; Collections Register &mdash; ' . $title . '</h1>
+  <h1>Collections Register &mdash; ' . $title . '</h1>
   <p>' . $campaignNo . ' &bull; Generated: ' . $genDate . '</p>
 </div>
 <div class="summary">

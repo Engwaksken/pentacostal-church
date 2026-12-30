@@ -1131,18 +1131,6 @@ $memberId =
 
         navLink(
             $sidebarBaseUrl .
-            'member/harvests.php',
-            'fa-wheat-awn',
-            'Church Harvests',
-            $dir,
-            $cur,
-            'harvests.php',
-            'member.harvests.view'
-        );
-
-
-        navLink(
-            $sidebarBaseUrl .
             'member/tips.php?dept=health',
             'fa-heart-pulse',
             'Health Tips',
@@ -1634,18 +1622,6 @@ $memberId =
             'church_theme.manage'
         );
 
-
-        navLink(
-            $sidebarBaseUrl .
-            'harvests/',
-            'fa-wheat-awn',
-            'Annual Harvests',
-            $dir,
-            $cur,
-            'harvests',
-            'harvests.manage'
-        );
-
         ?>
 
 
@@ -2093,7 +2069,7 @@ $memberId =
             $sidebarBaseUrl .
             'reports/warden_weekly.php',
             'fa-clipboard-list',
-            can_view_financials() ? "Warden's Weekly Report" : "Warden's Sunday Report",
+            can_view_financials() ? "Users Weekly Report" : "Users Sunday Report",
             $dir,
             $cur,
             'warden_weekly.php',

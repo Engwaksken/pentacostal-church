@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 function pledge_types(): array
 {
-    return ['Annual', 'Project', 'Harvest Items', 'Event', 'Other'];
+    return ['Annual', 'Project', 'Event', 'Other'];
 }
 
 /** True once database/pledge_types.sql has been run. */
@@ -39,7 +39,7 @@ function pledge_purpose_sql(mysqli $conn, string $p = 'p'): array
     ];
 }
 
-/** What the pledge is for, e.g. "Annual Pledge 2026", "Harvest: 2 goats", a project or event name. */
+/** What the pledge is for, e.g. "Annual Pledge 2026", a project or event name. */
 function pledge_purpose(array $row): string
 {
     $reason = trim((string)($row['pledge_reason'] ?? ''));
@@ -51,8 +51,6 @@ function pledge_purpose(array $row): string
             return 'Annual Pledge' . ($year > 0 ? ' ' . $year : '');
         case 'Project':
             return $project !== '' ? $project : ($reason !== '' ? $reason : 'Project');
-        case 'Harvest Items':
-            return 'Harvest: ' . ($reason !== '' ? $reason : 'items');
         case 'Event':
             return $event !== '' ? $event : ($reason !== '' ? $reason : 'Event');
         default:

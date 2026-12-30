@@ -640,7 +640,6 @@ try {
             if ($type === 'Project' && (int)$project_id <= 0) pj(false, 'Please select the project.');
             if ($type === 'Event' && $event_id <= 0) pj(false, 'Please select the event.');
             if ($type === 'Annual' && ($year < 2000 || $year > 2100)) pj(false, 'Please enter the year of the annual pledge.');
-            if ($type === 'Harvest Items' && $reason === '') pj(false, 'Please describe the harvest items pledged.');
             if ($type === 'Other' && $reason === '') pj(false, 'Please specify what the pledge is for.');
             if ($type !== 'Project') $project_id = '';
             $typeSet = "pledge_type='" . hsql($type) . "', pledge_year=" . ($type === 'Annual' ? $year : 'NULL') . ", event_id=" . ($type === 'Event' ? $event_id : 'NULL');

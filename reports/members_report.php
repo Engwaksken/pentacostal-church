@@ -66,7 +66,6 @@ ob_start();
     Total: <?= number_format($total) ?> members
   </div>
 
-  <h1><?= e(strtoupper(APP_NAME)) ?></h1>
   <h3>Active Members Register</h3>
   <div class="subtitle">Official Members Report &mdash; Confidential</div>
 </div>
@@ -108,7 +107,7 @@ ob_start();
 </table>
 
 <div class="footer">
-  <?= e(APP_NAME) ?> &mdash; Members Report &mdash; <?= e($generated) ?>
+  Members Report &mdash; <?= e($generated) ?>
 </div>
 
 </body>

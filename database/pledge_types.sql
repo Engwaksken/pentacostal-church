@@ -1,4 +1,4 @@
--- PLEDGE TYPES: a pledge is Annual, Project, Harvest Items, Event or Other (specified in pledge_reason).
+-- PLEDGE TYPES: a pledge is Annual, Project, Event or Other (specified in pledge_reason).
 -- Adds pledges.pledge_type, pledge_year (Annual) and event_id (Event), and types existing pledges:
 -- Project when they have a project, otherwise Other. Back up first; it is safe to re-run.
 

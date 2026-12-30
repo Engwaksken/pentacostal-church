@@ -196,8 +196,6 @@ ob_start();
     Generated: <?= e($generated) ?>
   </div>
 
-  <span class="cross">✝</span>
-  
   <h2>STATEMENT OF INCOME AND FUNDS</h2>
  
 </div>
