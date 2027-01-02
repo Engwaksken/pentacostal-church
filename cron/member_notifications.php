@@ -172,7 +172,7 @@ foreach ($pledgePayments as $pay) {
     $queued++;
 }
 
-// Tithe, thanksgiving, offertory and Good Samaritan giving is not shown to members, so it is not notified here.
+// Tithe, thanksgiving and offertory giving is not shown to members, so it is not notified here.
 $givingTypes = [
     'contributions' => ['Contribution', 'contributed_on'],
 ];

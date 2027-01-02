@@ -65,7 +65,6 @@ $income = [
     'Thanksgiving'                 => ww_sum($conn, 'thanksgiving', 'amount', 'thanksgiving_date', $from, $to),
     'Pledge payments'              => ww_sum($conn, 'pledge_payments', 'amount', 'paid_on', $from, $to),
     'Contributions'                => ww_sum($conn, 'contributions', 'amount', 'contributed_on', $from, $to),
-    'Good Samaritan'               => ww_sum($conn, 'good_samaritan', 'amount', 'given_on', $from, $to),
 ];
 $incomeTotal = array_sum($income);
 

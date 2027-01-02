@@ -13,6 +13,7 @@ const FINANCE_RECORDS = [
     'offertory'               => 'Offertory',
     'tithe'                   => 'Tithe',
     'thanksgiving'            => 'Thanksgiving',
+    // No longer on the website. Listed so that whoever recorded the old entries cannot be deleted (includes/user-delete.php).
     'good_samaritan'          => 'Good Samaritan collection',
     'contributions'           => 'Project contribution',
     'fundraising'             => 'Fundraising campaign',

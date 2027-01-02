@@ -828,7 +828,7 @@ function mapi_action_giving(mysqli $conn): never
     mapi_require_member($auth, 'Giving history is for member accounts.');
     $type = (string)($_GET['type'] ?? 'contributions');
     // Members follow their pledges, projects and events only; older app versions still ask for these.
-    if (in_array($type, ['tithe', 'thanksgiving', 'offertory', 'good_samaritan'], true)) mapi_fail(403, 'This giving is between you and God, so it is not shown here. See your pledges and contributions instead.');
+    if (in_array($type, ['tithe', 'thanksgiving', 'offertory'], true)) mapi_fail(403, 'This giving is between you and God, so it is not shown here. See your pledges and contributions instead.');
 
     // The same records as My Pledges & Support on the website: projects and campaigns, or events.
     if ($type === 'contributions') {

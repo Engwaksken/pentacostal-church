@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 /*
- * A member's own pledges and their project and event contributions. Tithe, thanksgiving, offertory and
- * Good Samaritan giving is deliberately not shown to members.
+ * A member's own pledges and their project and event contributions. Tithe, thanksgiving and
+ * offertory giving is deliberately not shown to members.
  */
 $pageTitle = 'My Pledges & Support';
 require_once __DIR__ . '/../includes/header.php';

@@ -66,7 +66,6 @@ const STAFF_AREAS = [
     'thanksgiving' => 'thanksgiving.view',
     'pledges' => 'pledges.view',
     'contributions' => 'contributions.view',
-    'good_samaritan' => 'good_samaritan.view',
     'projects' => 'projects.view',
     'fundraising' => 'fundraising.view',
     'bulk_messages' => 'bulk_messages.view',
@@ -140,7 +139,6 @@ const FINANCE_COLLECTIONS = [
     'offertory'      => ['offertory', 'service_date'],
     'tithe'          => ['tithe', 'tithe_date'],
     'thanksgiving'   => ['thanksgiving', 'thanksgiving_date'],
-    'good_samaritan' => ['good_samaritan', 'given_on'],
     'contributions'  => ['contributions', 'contributed_on'],
 ];
 

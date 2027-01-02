@@ -106,8 +106,6 @@ $directoryTitles = [
 
     'contributions'     => 'Contributions',
 
-    'good_samaritan'    => 'Good Samaritan',
-
     'church_assets'     => 'Church Assets',
 
 

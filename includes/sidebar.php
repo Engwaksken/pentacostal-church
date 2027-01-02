@@ -1851,17 +1851,6 @@ $memberId =
             'contributions.view'
         );
 
-        navLink(
-            $sidebarBaseUrl .
-            'good_samaritan/',
-            'fa-hands-helping',
-            'Good Samaritan',
-            $dir,
-            $cur,
-            'good_samaritan',
-            'good_samaritan.view'
-        );
-
         if (can_view_financials()) {
             navLink(
                 $sidebarBaseUrl .

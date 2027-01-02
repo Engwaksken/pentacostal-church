@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-/** Service choices shared by offertory and Good Samaritan collections. */
+/** Service choices for offertory collections. */
 
 function service_type_options(): array
 {
     return ['Sunday Service', 'Wednesday Bible Study', 'Friday Prayer', 'Special Service', 'Revival', 'Other'];
 }
 
-/** Which service of the day (database/service_session.sql adds the columns). */
+/** Which service of the day (database/service_session.sql adds the column). */
 function service_session_options(): array
 {
     return ['First Service', 'Second Service', 'Third Service', 'Fourth Service', 'Evening Service', 'Single / Combined Service'];
