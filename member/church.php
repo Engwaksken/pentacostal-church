@@ -5,25 +5,11 @@ $pageTitle = 'Church Departments';
 require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/_helpers.php';
 require_once __DIR__ . '/_listing.php';
+require_once __DIR__ . '/../includes/family-church-functions.php';
 require_permission('member.church.view');
 
 $memberId = current_member_id();
-$departments = [];
-if (mp_table($conn, 'departments') && mp_table($conn, 'department_members')) {
-    $departments = mp_rows(
-        $conn,
-        "SELECT d.name, d.description, d.status
-         FROM departments d
-         JOIN department_members dm ON dm.dept_id = d.id
-         JOIN members m ON m.id = dm.member_id
-         WHERE dm.member_id = ?
-           AND COALESCE(m.status, 'Active') = 'Active'
-           AND COALESCE(d.status, 'Active') = 'Active'
-         ORDER BY d.name",
-        'i',
-        [$memberId]
-    );
-}
+$departments = fc_rows($conn, 'departments', $memberId);
 
 $stats = [
     ['label' => 'Departments', 'value' => count($departments), 'icon' => 'fa-people-group'],
